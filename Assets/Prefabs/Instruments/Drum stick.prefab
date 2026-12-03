@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Colliders: []
   m_InteractionLayers:
     m_Bits: 1
-  m_DistanceCalculationMode: 1
+  m_DistanceCalculationMode: 2
   m_SelectMode: 0
   m_FocusMode: 1
   m_CustomReticle: {fileID: 0}
@@ -336,7 +336,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.47014073, y: 0.029322326, z: 0.027049065}
+  m_Size: {x: 0.47014073, y: 0.06, z: 0.06}
   m_Center: {x: -0.0036458522, y: 0.00042060018, z: 0.024194717}
 --- !u!114 &2664917117365319130
 MonoBehaviour:

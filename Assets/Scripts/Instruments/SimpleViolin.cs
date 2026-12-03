@@ -52,5 +52,6 @@ public class SimpleViolin : MonoBehaviour
 
         foreach (var monster in MonsterAI.all)
             monster.HearInstrument(InstrumentType.Violin);
+        BossAI.NotifyInstrument(InstrumentType.Violin);
     }
 }

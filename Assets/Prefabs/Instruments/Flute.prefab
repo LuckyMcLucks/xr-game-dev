@@ -324,6 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34184a6190215ff4296f5cdde2d6ee35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrumpetValves
+  instrumentType: 3
   grabInteractable: {fileID: 0}
   valves: []
   enableDebugKey: 0
@@ -413,9 +414,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: caeb01fc57082654b81f8422e646e6c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4932206754193605496}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: caeb01fc57082654b81f8422e646e6c3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4722999163899373752}
   m_SourcePrefab: {fileID: 100100000, guid: caeb01fc57082654b81f8422e646e6c3, type: 3}
 --- !u!1 &7293329159433038310 stripped
 GameObject:
@@ -443,33 +441,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.8246019, y: 1.8070476, z: 45.20277}
   m_Center: {x: 0.01963349, y: 0.026901718, z: 2.7521327}
---- !u!54 &4722999163899373752
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7293329159433038310}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!4 &7961463186047202140 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: caeb01fc57082654b81f8422e646e6c3, type: 3}

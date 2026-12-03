@@ -24,6 +24,13 @@ public class WheelInventory : MonoBehaviour
     [Tooltip("One entry per slot. Empty (None) = unused slot. Use each ItemData in only one slot.")]
     public ItemData[] items;
 
+    [Header("Unlocking")]
+    [Tooltip("ON: a slot stays locked until its instrument is found and grabbed in the world " +
+             "(InstrumentPickup). The wheel won't open while every slot is locked.")]
+    public bool lockedUntilFound = true;
+    [Tooltip("Optional icon for locked slots. Empty = blank slot.")]
+    public Sprite lockedIcon;
+
     [Header("Input")]
     [Tooltip("Hold to open the wheel, e.g. <XRController>{LeftHand}/primaryButton")]
     public InputActionProperty openAction;
@@ -105,7 +112,7 @@ public class WheelInventory : MonoBehaviour
     void Update()
     {
         bool pressed = openAction.action != null && openAction.action.IsPressed();
-        if (pressed && !open) OpenWheel();
+        if (pressed && !open && AnyUnlocked()) OpenWheel();
         else if (!pressed && open) CloseWheel();
 
         if (open) UpdateHover();
@@ -209,10 +216,53 @@ public class WheelInventory : MonoBehaviour
             Quaternion.LookRotation(position - head.position, Vector3.up));
     }
 
+    // ---------------------------------------------------------------- unlocking
+
+    public bool IsUnlocked(int slot)
+    {
+        if (items == null || slot < 0 || slot >= items.Length || items[slot] == null) return false;
+        return !lockedUntilFound || GameSession.UnlockedItems.Contains(items[slot]);
+    }
+
+    bool AnyUnlocked()
+    {
+        if (items == null) return false;
+        for (int i = 0; i < items.Length; i++)
+            if (IsUnlocked(i)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Called by InstrumentPickup the first time a world instrument is grabbed.
+    /// Unlocks the slot and adopts the world object(s) as the slot's persistent item,
+    /// so summoning later brings back that same object instead of spawning a copy.
+    /// </summary>
+    public void Unlock(ItemData data, GameObject worldObject = null, GameObject secondWorldObject = null)
+    {
+        if (data == null) return;
+        GameSession.UnlockedItems.Add(data);
+
+        int slot = items != null ? System.Array.IndexOf(items, data) : -1;
+        if (slot < 0)
+        {
+            Debug.LogWarning($"[WheelInventory] '{data.name}' was unlocked but is not in any slot.");
+            return;
+        }
+
+        if (spawned != null && slot < spawned.Length)
+        {
+            if (spawned[slot] == null && worldObject != null) spawned[slot] = worldObject;
+            if (spawned2[slot] == null && secondWorldObject != null) spawned2[slot] = secondWorldObject;
+        }
+
+        RefreshAllSlotsUI();
+    }
+
     // ---------------------------------------------------------------- summon
 
     void HandleSlotAction(int slot)
     {
+        if (!IsUnlocked(slot)) return;
         if (items[slot] == null || items[slot].prefab == null) return;
         if (rightInteractor.hasSelection) return;   // hand already full
         SummonItem(slot);
@@ -376,14 +426,16 @@ public class WheelInventory : MonoBehaviour
         if (filled && items[index].prefab == null)
             Debug.LogWarning($"[WheelInventory] Slot {index} points at '{items[index].name}', which has no prefab assigned.");
 
-        img.sprite = filled ? items[index].icon : null;
+        bool unlocked = filled && IsUnlocked(index);
+
+        img.sprite = unlocked ? items[index].icon : (filled ? lockedIcon : null);
         img.enabled = true;
 
-        if (index == hovered) img.color = highlightColor;
-        else img.color = filled ? normalColor : emptySlotColor;
+        if (index == hovered && unlocked) img.color = highlightColor;
+        else img.color = unlocked ? normalColor : emptySlotColor;
 
         // Show the "Selected" object only for the hovered slot
         if (selectedHighlights != null && index < selectedHighlights.Length && selectedHighlights[index] != null)
-            selectedHighlights[index].SetActive(index == hovered);
+            selectedHighlights[index].SetActive(index == hovered && unlocked);
     }
 }

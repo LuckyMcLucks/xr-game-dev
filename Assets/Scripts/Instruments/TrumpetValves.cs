@@ -15,6 +15,10 @@ public class TrumpetValves : MonoBehaviour
         [HideInInspector] public bool pressed;
     }
 
+    [Header("Instrument")]
+    [Tooltip("What monsters and the boss hear. Set to Flute on the flute prefab.")]
+    public InstrumentType instrumentType = InstrumentType.Trumpet;
+
     [Header("References")]
     public XRGrabInteractable grabInteractable;    // auto-found if left empty
     public Valve[] valves;
@@ -124,7 +128,8 @@ public class TrumpetValves : MonoBehaviour
         if (playing)
         {
             foreach (var monster in MonsterAI.all)
-                monster.HearInstrument(InstrumentType.Trumpet);
+                monster.HearInstrument(instrumentType);
+            BossAI.NotifyInstrument(instrumentType);
         }
         if (playing && pattern.Length > 0)
         {

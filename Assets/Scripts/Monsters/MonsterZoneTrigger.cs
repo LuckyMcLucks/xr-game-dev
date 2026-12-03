@@ -31,15 +31,77 @@ public class MonsterZoneTrigger : MonoBehaviour
     private static GameObject activeMonster;
     private static MonsterZoneTrigger currentActiveZone;
 
+    /// <summary>Every enabled zone in the scene.</summary>
+    public static readonly System.Collections.Generic.List<MonsterZoneTrigger> AllZones =
+        new System.Collections.Generic.List<MonsterZoneTrigger>();
+
+    /// <summary>
+    /// True once the finale has started (see StartFinale): zones stop their normal
+    /// enter/exit spawning and the finale monsters hunt the player until banished.
+    /// </summary>
+    public static bool FinaleActive { get; private set; }
+
     private SphereCollider sphereCollider;
     private Coroutine spawnCoroutine;
     private Coroutine despawnCoroutine;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        AllZones.Clear();
+        FinaleActive = false;
+        activeMonster = null;
+        currentActiveZone = null;
+    }
 
     void Awake()
     {
         sphereCollider = GetComponent<SphereCollider>();
         sphereCollider.isTrigger = true;
         sphereCollider.radius = zoneRadius;
+    }
+
+    void OnEnable()
+    {
+        if (!AllZones.Contains(this)) AllZones.Add(this);
+    }
+
+    void OnDestroy()
+    {
+        AllZones.Remove(this);
+        if (AllZones.Count == 0) FinaleActive = false;   // scene unloaded: next scene starts clean
+    }
+
+    /// <summary>
+    /// Spawns one monster from EVERY zone at once, all hunting the player.
+    /// Normal zone spawning/despawning is switched off from then on.
+    /// </summary>
+    public static void StartFinale(Transform player, float speedMultiplier = 1f)
+    {
+        if (FinaleActive) return;
+        FinaleActive = true;
+
+        // Remove the regular zone monster so it isn't doubled up.
+        if (activeMonster != null) Destroy(activeMonster);
+        activeMonster = null;
+        currentActiveZone = null;
+
+        foreach (var zone in AllZones.ToArray())
+        {
+            if (zone == null || !zone.isActiveAndEnabled) continue;
+            if (zone.spawnCoroutine != null) { zone.StopCoroutine(zone.spawnCoroutine); zone.spawnCoroutine = null; }
+            if (zone.despawnCoroutine != null) { zone.StopCoroutine(zone.despawnCoroutine); zone.despawnCoroutine = null; }
+            GameObject monster = zone.SpawnMonster(player);
+
+            // Faster finale monsters (agent.speed is set from these every frame).
+            if (monster != null && !Mathf.Approximately(speedMultiplier, 1f) &&
+                monster.TryGetComponent<MonsterAI>(out var ai))
+            {
+                ai.stalkSpeed *= speedMultiplier;
+                ai.sprintSpeed *= speedMultiplier;
+                ai.fleeSpeed *= speedMultiplier;
+            }
+        }
     }
 
     void OnValidate()
@@ -50,6 +112,7 @@ public class MonsterZoneTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (FinaleActive) return;
         if (!other.CompareTag(playerTag)) return;
 
         // If player re-entered this zone during grace period, cancel despawn
@@ -69,6 +132,7 @@ public class MonsterZoneTrigger : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (FinaleActive) return;
         if (!other.CompareTag(playerTag)) return;
 
         // Cancel pending spawn if player backed out immediately
@@ -105,20 +169,37 @@ public class MonsterZoneTrigger : MonoBehaviour
 
         if (monsterPrefab == null) yield break;
 
-        // 4. Instantiate Monster
-        activeMonster = Instantiate(monsterPrefab, spawnPos, spawnRot);
-
-        // 5. Configure 3D Directional Audio on the Monster
-        SetupMonster3DAudio(activeMonster);
-
-        // 6. Connect AI target
-        MonsterAI ai = activeMonster.GetComponent<MonsterAI>();
-        if (ai != null)
-        {
-            ai.playerTransform = playerTransform;
-        }
+        // 4-6. Instantiate, set up audio, connect AI target
+        activeMonster = InstantiateMonster(spawnPos, spawnRot, playerTransform);
 
         spawnCoroutine = null;
+    }
+
+    /// <summary>Finale spawn: immediate, not tracked as the zone's regular monster, never despawned.</summary>
+    private GameObject SpawnMonster(Transform playerTransform)
+    {
+        if (monsterPrefab == null) return null;
+
+        Transform chosenPoint = GetBestHiddenSpawnPoint(playerTransform);
+        Vector3 spawnPos = chosenPoint != null ? chosenPoint.position : transform.position;
+        Quaternion spawnRot = chosenPoint != null ? chosenPoint.rotation : Quaternion.identity;
+
+        if (spawnStingerClip != null)
+            AudioSource.PlayClipAtPoint(spawnStingerClip, spawnPos, 1.0f);
+
+        return InstantiateMonster(spawnPos, spawnRot, playerTransform);
+    }
+
+    private GameObject InstantiateMonster(Vector3 pos, Quaternion rot, Transform playerTransform)
+    {
+        GameObject monster = Instantiate(monsterPrefab, pos, rot);
+        SetupMonster3DAudio(monster);
+
+        MonsterAI ai = monster.GetComponent<MonsterAI>();
+        if (ai != null && playerTransform != null)
+            ai.playerTransform = playerTransform;
+
+        return monster;
     }
 
     private IEnumerator GracefulDespawn()

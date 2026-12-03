@@ -51,6 +51,7 @@ public class DrumPad : MonoBehaviour
         {
             foreach (var monster in MonsterAI.all)
                 monster.HearInstrument(InstrumentType.Drums);
+            BossAI.NotifyInstrument(InstrumentType.Drums);
         }
     }
 
