@@ -34,15 +34,29 @@ public class WhiteFlash : MonoBehaviour
         StartCoroutine(PlayRoutine());
     }
 
-    /// <summary>Yield on this from a sequence that needs to wait for the flash to finish.</summary>
-    public IEnumerator PlayRoutine()
+    /// <summary>
+    /// Yield on this from a sequence that needs to wait for the flash to finish.
+    /// <paramref name="onFullWhite"/> is invoked once the screen is covered in white and before it
+    /// fades back out, so callers can teleport the player while the jump is hidden.
+    /// </summary>
+    public IEnumerator PlayRoutine(System.Action onFullWhite = null)
     {
-        if (group == null) yield break;
+        if (group == null)
+        {
+            onFullWhite?.Invoke();
+            yield break;
+        }
 
         IsPlaying = true;
         group.alpha = 0f;
         yield return Fade(1f, fadeIn);
         if (hold > 0f) yield return new WaitForSeconds(hold);
+
+        // Screen is fully white here: run the hidden work, then let one full white frame render
+        // with the new position before the fade-out reveals it.
+        onFullWhite?.Invoke();
+        yield return null;
+
         yield return Fade(0f, fadeOut);
         IsPlaying = false;
     }
