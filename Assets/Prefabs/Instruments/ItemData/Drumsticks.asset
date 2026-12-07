@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Drumsticks
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Drum Stick
-  icon: {fileID: 0}
+  icon: {fileID: 8576388068018415651, guid: aeebee47795159542be89f923126b0e8, type: 3}
   prefab: {fileID: 7990348405724391905, guid: 96655b719953dc3448565955bfa1598d, type: 3}

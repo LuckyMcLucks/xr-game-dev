@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Flute
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Flute
-  icon: {fileID: 0}
+  icon: {fileID: -5293332058207353333, guid: 504364a017e14ca48acc14bda29b1975, type: 3}
   prefab: {fileID: 1185188238376437795, guid: ae12cf8dac6b9664c8e12d4a8905108a, type: 3}
   secondPrefab: {fileID: 0}
