@@ -76,7 +76,7 @@ public class ExitDoor : MonoBehaviour
     {
         if (requiredItems != null && requiredItems.Length > 0) return requiredItems;
 
-        var inventory = FindFirstObjectByType<WheelInventory>();
+        var inventory = WheelInventory.Find();
         if (inventory != null && inventory.items != null) return inventory.items;
 
         Debug.LogWarning("[ExitDoor] No Required Items set and no WheelInventory found.");

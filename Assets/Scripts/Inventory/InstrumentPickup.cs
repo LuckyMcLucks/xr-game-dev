@@ -38,7 +38,7 @@ public class InstrumentPickup : MonoBehaviour
     {
         if (item == null) return;
 
-        if (inventory == null) inventory = FindFirstObjectByType<WheelInventory>();
+        if (inventory == null || !inventory.isActiveAndEnabled) inventory = WheelInventory.Find();
         if (inventory == null)
         {
             Debug.LogWarning("[InstrumentPickup] No WheelInventory in the scene.");

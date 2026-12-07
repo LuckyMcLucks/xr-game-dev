@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// Places the drum in front of the player when a drumstick is grabbed,
@@ -32,9 +33,34 @@ public class DrumPlacer : MonoBehaviour
     public bool makeCollidersTriggers = true;  // colliders no longer block anything
 
     int sticksHeld;
+    XRGrabInteractable ownGrab;   // the stick this placer sits on (used when no hands are assigned)
+
+    bool HasHandInteractors()
+    {
+        if (handInteractors == null) return false;
+        foreach (var h in handInteractors) if (h != null) return true;
+        return false;
+    }
 
     void Awake()
     {
+        // Self-setup, so it works in any scene without dragging references in:
+        // - the drum: the scene's snare (the object with a DrumPad),
+        // - the XR Origin: the scene's rig,
+        // - no hands assigned: listen to this stick's own grab instead.
+        if (drumRoot == null)
+        {
+            var pad = FindFirstObjectByType<DrumPad>(FindObjectsInactive.Include);
+            if (pad != null) drumRoot = pad.transform;
+            else Debug.LogWarning($"[DrumPlacer] '{name}': no drum (DrumPad) found in the scene.");
+        }
+        if (xrOrigin == null)
+        {
+            var origin = FindFirstObjectByType<Unity.XR.CoreUtils.XROrigin>();
+            if (origin != null) xrOrigin = origin.transform;
+        }
+        if (!HasHandInteractors()) ownGrab = GetComponentInParent<XRGrabInteractable>();
+
         if (drumRoot == null) return;
 
         if (freezeRigidbodies)
@@ -61,6 +87,13 @@ public class DrumPlacer : MonoBehaviour
 
     void OnEnable()
     {
+        if (ownGrab != null)
+        {
+            ownGrab.selectEntered.AddListener(OnGrab);
+            ownGrab.selectExited.AddListener(OnRelease);
+            return;
+        }
+
         foreach (var hand in handInteractors)
         {
             if (hand == null) continue;
@@ -71,6 +104,13 @@ public class DrumPlacer : MonoBehaviour
 
     void OnDisable()
     {
+        if (ownGrab != null)
+        {
+            ownGrab.selectEntered.RemoveListener(OnGrab);
+            ownGrab.selectExited.RemoveListener(OnRelease);
+            return;
+        }
+
         foreach (var hand in handInteractors)
         {
             if (hand == null) continue;

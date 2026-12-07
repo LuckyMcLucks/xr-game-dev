@@ -47,9 +47,11 @@ public class WheelInventory : MonoBehaviour
     public GameObject wheelRoot;
     public Image[] slotImages;
     public GameObject[] selectedHighlights;   // one "Selected" object per slot
+    [Tooltip("The picture each slot shows (same order as Slot Images). Empty entries use the item's Icon.")]
+    public Sprite[] slotArtwork;
 
     [Header("Look")]
-    public Color normalColor = new Color(1, 1, 1, 0.6f);
+    public Color normalColor = Color.white;
     public Color highlightColor = new Color(1f, 0.85f, 0.2f, 1f);
     public Color emptySlotColor = new Color(0.2f, 0.2f, 0.2f, 0.4f);
     public float deadZone = 0.4f;
@@ -65,6 +67,10 @@ public class WheelInventory : MonoBehaviour
     [Header("Spawn Origin")]
     [Tooltip("ON: first-time spawn comes out of the wheel. OFF: out of the left hand.")]
     public bool spawnFromWheel = true;
+
+    [Header("Debug")]
+    [Tooltip("Print to the Console why a summon did or didn't happen.")]
+    public bool debugLogs = true;
 
     [Header("Locomotion Lock")]
     [Tooltip("Drag turn/move providers here. They are disabled while the wheel is open.")]
@@ -96,14 +102,126 @@ public class WheelInventory : MonoBehaviour
         SetLocomotionBlocked(false);   // never leave the player unable to turn/move
     }
 
+    /// <summary>
+    /// The wheel the game should use: an enabled one that has its wheel UI.
+    /// Use this instead of FindFirstObjectByType, in case a scene holds a second, half-set-up copy.
+    /// </summary>
+    public static WheelInventory Find()
+    {
+        WheelInventory fallback = null;
+        foreach (var w in FindObjectsByType<WheelInventory>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            if (!w.isActiveAndEnabled) continue;
+            if (w.wheelRoot != null) return w;
+            if (fallback == null) fallback = w;
+        }
+        return fallback;
+    }
+
+    void Awake()
+    {
+        CacheAuthoredSlotSprites();
+
+        // A copy without wheel UI is useless next to one that has it: switch it off so only one
+        // wheel reacts to the button (otherwise both would try to summon).
+        if (wheelRoot == null)
+        {
+            foreach (var other in FindObjectsByType<WheelInventory>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (other != this && other.wheelRoot != null)
+                {
+                    Debug.Log($"[WheelInventory] '{name}' has no Wheel Root; using '{other.name}' instead and disabling this copy.");
+                    if (lockedUntilFound != other.lockedUntilFound)
+                        Debug.LogWarning($"[WheelInventory] 'Locked Until Found' is {(lockedUntilFound ? "on" : "off")} on '{name}', " +
+                                         $"but this copy is not used. Change it on '{other.name}' instead (it is {(other.lockedUntilFound ? "on" : "off")}).", other);
+                    enabled = false;
+                    return;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Fills in any missing references from the scene's XR rig, so the wheel keeps working
+    /// after the XR Origin is replaced (links to the old rig get cleared).
+    /// </summary>
+    public void ResolveReferences()
+    {
+        if (interactionManager == null)
+            interactionManager = FindFirstObjectByType<XRInteractionManager>();
+
+        if (rightInteractor == null || leftInteractor == null)
+        {
+            // Include inactive objects: the XR Input Modality Manager keeps the controller objects
+            // switched off until the controllers are tracked, so at Start they are often inactive.
+            foreach (var interactor in FindObjectsByType<XRBaseInteractor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                // Prefer the hand's main (near-far / direct) interactor over teleport/poke/UI ones.
+                string typeName = interactor.GetType().Name;
+                bool preferred = typeName.Contains("NearFar") || typeName.Contains("Direct");
+
+                if (interactor.handedness == InteractorHandedness.Right &&
+                    (rightInteractor == null || (preferred && !IsPreferred(rightInteractor))))
+                    rightInteractor = interactor;
+                else if (interactor.handedness == InteractorHandedness.Left &&
+                    (leftInteractor == null || (preferred && !IsPreferred(leftInteractor))))
+                    leftInteractor = interactor;
+            }
+        }
+
+        if (leftHand == null && leftInteractor != null) leftHand = leftInteractor.transform;
+
+        // Turn/move providers to freeze while the wheel is open: whatever is assigned in the
+        // Inspector PLUS every turn/move provider in the scene (the right stick selects slots,
+        // so it must never also turn the camera).
+        var list = new System.Collections.Generic.List<Behaviour>();
+        if (disableWhileOpen != null)
+            foreach (var b in disableWhileOpen) if (b != null && !list.Contains(b)) list.Add(b);
+
+        foreach (var b in FindObjectsByType<Behaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            string n = b.GetType().Name;
+            if ((n.Contains("TurnProvider") || n.Contains("MoveProvider")) && !list.Contains(b))
+                list.Add(b);
+        }
+        disableWhileOpen = list.ToArray();
+
+        Log($"Using right hand '{(rightInteractor ? rightInteractor.name : "NONE")}', " +
+            $"left hand '{(leftInteractor ? leftInteractor.name : "NONE")}', " +
+            $"manager '{(interactionManager ? interactionManager.name : "NONE")}', " +
+            $"{disableWhileOpen.Length} locomotion provider(s) frozen while open.");
+
+        if (rightInteractor == null)
+            Debug.LogWarning("[WheelInventory] No right-hand interactor found: summoning won't work.");
+        if (interactionManager == null)
+            Debug.LogWarning("[WheelInventory] No XR Interaction Manager found: summoned items can't be grabbed.");
+    }
+
+    static bool IsPreferred(XRBaseInteractor i)
+    {
+        string n = i.GetType().Name;
+        return n.Contains("NearFar") || n.Contains("Direct");
+    }
+
     void Start()
     {
         cam = Camera.main;
+        ResolveReferences();
 
         int count = items != null ? items.Length : 0;
         spawned = new GameObject[count];
         spawned2 = new GameObject[count];
         pending = new int[count];
+
+        // Instruments already lying in this scene become their slot's item right away, so
+        // summoning brings THAT object (no duplicate), even before it's been grabbed.
+        foreach (var pickup in FindObjectsByType<InstrumentPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            int slot = (pickup.item != null && items != null) ? System.Array.IndexOf(items, pickup.item) : -1;
+            if (slot < 0) continue;
+            if (spawned[slot] == null) spawned[slot] = pickup.gameObject;
+            if (spawned2[slot] == null && pickup.secondObject != null) spawned2[slot] = pickup.secondObject;
+        }
 
         if (wheelRoot) wheelRoot.SetActive(false);
         RefreshAllSlotsUI();
@@ -111,7 +229,7 @@ public class WheelInventory : MonoBehaviour
 
     void Update()
     {
-        bool pressed = openAction.action != null && openAction.action.IsPressed();
+        bool pressed = forceOpenForTest || (openAction.action != null && openAction.action.IsPressed());
         if (pressed && !open && AnyUnlocked()) OpenWheel();
         else if (!pressed && open) CloseWheel();
 
@@ -149,15 +267,42 @@ public class WheelInventory : MonoBehaviour
 
         if (hovered >= 0 && items != null && hovered < items.Length)
             HandleSlotAction(hovered);
+        else if (debugLogs)
+            Debug.Log("[WheelInventory] Wheel closed with no slot selected (tilt the right stick toward a slot first).");
 
         hovered = -1;
     }
 
+    bool[] locomotionWasEnabled;
+    bool locomotionBlocked;
+
     void SetLocomotionBlocked(bool blocked)
     {
-        if (disableWhileOpen == null) return;
-        foreach (var b in disableWhileOpen)
-            if (b != null) b.enabled = !blocked;
+        if (disableWhileOpen == null || blocked == locomotionBlocked) return;
+        locomotionBlocked = blocked;
+
+        if (blocked)
+        {
+            // Remember each provider's state so closing the wheel restores it exactly
+            // (e.g. a snap-turn provider that was switched off on purpose stays off).
+            locomotionWasEnabled = new bool[disableWhileOpen.Length];
+            for (int i = 0; i < disableWhileOpen.Length; i++)
+            {
+                var b = disableWhileOpen[i];
+                if (b == null) continue;
+                locomotionWasEnabled[i] = b.enabled;
+                b.enabled = false;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < disableWhileOpen.Length; i++)
+            {
+                var b = disableWhileOpen[i];
+                if (b == null) continue;
+                b.enabled = locomotionWasEnabled == null || i >= locomotionWasEnabled.Length || locomotionWasEnabled[i];
+            }
+        }
     }
 
     void UpdateHover()
@@ -172,19 +317,76 @@ public class WheelInventory : MonoBehaviour
             : Vector2.zero;
 
         int slotCount = items != null ? items.Length : 0;
-        int newHover = -1;
-        if (stick.magnitude > deadZone && slotCount > 0)
-        {
-            // 0 deg = up, increasing clockwise.
-            float angle = Mathf.Atan2(stick.x, stick.y) * Mathf.Rad2Deg;
-            if (angle < 0) angle += 360f;
-            float step = 360f / slotCount;
-            newHover = Mathf.FloorToInt(((angle + step * 0.5f) % 360f) / step);
-        }
 
-        if (newHover == hovered) return;
+        // Stick back in the centre: KEEP the last chosen slot, so letting go of the stick
+        // before the open button still summons it.
+        if (stick.magnitude <= deadZone || slotCount == 0) return;
+
+        int newHover = SlotForStick(stick);
+        if (newHover < 0 || newHover == hovered) return;
         hovered = newHover;
         RefreshAllSlotsUI();
+    }
+
+    /// <summary>
+    /// The slot whose picture lies in the stick's direction on the wheel.
+    /// Uses where each slot's picture actually sits (so the trumpet drawn on the left is
+    /// chosen by pushing left), and skips empty slots in the item list.
+    /// </summary>
+    /// <summary>
+    /// Where a picture sits around the wheel's centre AS THE PLAYER SEES IT (x = right, y = up),
+    /// measured with the head's own right/up, so any rotation inside the wheel object doesn't matter.
+    /// </summary>
+    public Vector2 ScreenDirectionOf(Transform picture)
+    {
+        Vector3 centre = slotImages != null && wheelRoot != null ? WheelCentre() : picture.position;
+        Vector3 d = picture.position - centre;
+        Transform view = cam != null ? cam.transform : (Camera.main != null ? Camera.main.transform : null);
+        if (view == null)
+        {
+            Vector3 local = wheelRoot.transform.InverseTransformPoint(picture.position);
+            return new Vector2(local.x, local.y);
+        }
+        return new Vector2(Vector3.Dot(d, view.right), Vector3.Dot(d, view.up));
+    }
+
+    // Centre of the wheel = middle of the slot pictures (robust even if the root's pivot is off-centre).
+    Vector3 WheelCentre()
+    {
+        Vector3 sum = Vector3.zero; int n = 0;
+        foreach (var img in slotImages) if (img != null) { sum += img.transform.position; n++; }
+        return n > 0 ? sum / n : wheelRoot.transform.position;
+    }
+
+    public int SlotForStick(Vector2 stick)
+    {
+        int best = -1;
+        float bestAngle = float.MaxValue;
+        Vector2 dir = stick.normalized;
+
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == null) continue;
+
+            Vector2 slotDir;
+            if (slotImages != null && i < slotImages.Length && slotImages[i] != null)
+            {
+                slotDir = ScreenDirectionOf(slotImages[i].transform);
+            }
+            else
+            {
+                // No picture: fall back to even spacing, 0 = up, clockwise.
+                int filled = 0;
+                foreach (var it in items) if (it != null) filled++;
+                float a = (360f / Mathf.Max(1, filled)) * i * Mathf.Deg2Rad;
+                slotDir = new Vector2(Mathf.Sin(a), Mathf.Cos(a));
+            }
+            if (slotDir.sqrMagnitude < 1e-8f) continue;
+
+            float diff = Vector2.Angle(dir, slotDir);
+            if (diff < bestAngle) { bestAngle = diff; best = i; }
+        }
+        return best;
     }
 
     /// <summary>
@@ -262,10 +464,64 @@ public class WheelInventory : MonoBehaviour
 
     void HandleSlotAction(int slot)
     {
-        if (!IsUnlocked(slot)) return;
-        if (items[slot] == null || items[slot].prefab == null) return;
-        if (rightInteractor.hasSelection) return;   // hand already full
+        string itemName = items[slot] != null ? items[slot].name : "(empty)";
+
+        if (items[slot] == null || items[slot].prefab == null)
+        {
+            Log($"Slot {slot} is empty or its item has no Prefab.");
+            return;
+        }
+        if (!IsUnlocked(slot))
+        {
+            Log($"'{itemName}' is still locked: grab it in the world first.");
+            return;
+        }
+        if (rightInteractor == null || interactionManager == null) ResolveReferences();   // try again
+        if (rightInteractor == null || interactionManager == null)
+        {
+            Debug.LogWarning("[WheelInventory] Can't summon: Right Interactor or Interaction Manager is missing.");
+            return;
+        }
+        if (!rightInteractor.isActiveAndEnabled)
+        {
+            Log($"Can't summon '{itemName}': the right hand ('{rightInteractor.name}') isn't active (controller not tracked?).");
+            return;
+        }
+        if (rightInteractor.hasSelection)
+        {
+            Log($"Can't summon '{itemName}': the right hand ('{rightInteractor.name}') is already holding " +
+                $"'{rightInteractor.interactablesSelected[0].transform.name}'.");
+            return;
+        }
+        if (pending != null && slot < pending.Length && pending[slot] > 0)
+        {
+            Log($"'{itemName}' is still flying in.");
+            return;
+        }
+
+        Log($"Summoning '{itemName}' to '{rightInteractor.name}'.");
         SummonItem(slot);
+    }
+
+    /// <summary>Self-test only: keeps the wheel open as if the button were held.</summary>
+    [System.NonSerialized] public bool forceOpenForTest;
+
+    /// <summary>Self-test only: highlight a slot as if the stick pointed at it (-1 = none).</summary>
+    public void SetHoverForTest(int slot)
+    {
+        hovered = slot;
+        RefreshAllSlotsUI();
+    }
+
+    /// <summary>Same as choosing this slot on the wheel and releasing the button (used by the self-test).</summary>
+    public void SummonSlot(int slot)
+    {
+        if (items != null && slot >= 0 && slot < items.Length) HandleSlotAction(slot);
+    }
+
+    void Log(string message)
+    {
+        if (debugLogs) Debug.Log("[WheelInventory] " + message);
     }
 
     void SummonItem(int slot)
@@ -321,7 +577,7 @@ public class WheelInventory : MonoBehaviour
     /// <summary>Fly any scene object (with an XRGrabInteractable) into the right hand.</summary>
     public void PullWorldObject(GameObject obj)
     {
-        if (obj == null || rightInteractor.hasSelection) return;
+        if (obj == null || rightInteractor == null || interactionManager == null || rightInteractor.hasSelection) return;
         StartCoroutine(FlyToHandAndGrab(obj, rightInteractor));
     }
 
@@ -402,10 +658,31 @@ public class WheelInventory : MonoBehaviour
 
         if (!interactor.hasSelection &&
             obj.TryGetComponent<IXRSelectInteractable>(out var interactable))
+        {
             interactionManager.SelectEnter((IXRSelectInteractor)interactor, interactable);
+
+            if (!interactable.isSelected)
+                Debug.LogWarning($"[WheelInventory] '{obj.name}' reached '{interactor.name}' but the hand " +
+                                 "didn't take it. Check both use the same Interaction Layer.");
+        }
+        else if (!obj.TryGetComponent<IXRSelectInteractable>(out _))
+        {
+            Debug.LogWarning($"[WheelInventory] '{obj.name}' has no XR Grab Interactable, so it can't be held.");
+        }
     }
 
     // ---------------------------------------------------------------- UI
+
+    Sprite[] authoredSlotSprites;
+
+    /// <summary>Remembers the pictures the wheel prefab was built with, before the code ever changes them.</summary>
+    void CacheAuthoredSlotSprites()
+    {
+        if (authoredSlotSprites != null || slotImages == null) return;
+        authoredSlotSprites = new Sprite[slotImages.Length];
+        for (int i = 0; i < slotImages.Length; i++)
+            authoredSlotSprites[i] = slotImages[i] != null ? slotImages[i].sprite : null;
+    }
 
     void RefreshAllSlotsUI()
     {
@@ -428,14 +705,40 @@ public class WheelInventory : MonoBehaviour
 
         bool unlocked = filled && IsUnlocked(index);
 
-        img.sprite = unlocked ? items[index].icon : (filled ? lockedIcon : null);
-        img.enabled = true;
+        CacheAuthoredSlotSprites();
 
-        if (index == hovered && unlocked) img.color = highlightColor;
-        else img.color = unlocked ? normalColor : emptySlotColor;
+        // The wheel's own slot artwork wins; the item's Icon is only used for slots without artwork.
+        Sprite authored = slotArtwork != null && index < slotArtwork.Length && slotArtwork[index] != null
+            ? slotArtwork[index]
+            : (index < authoredSlotSprites.Length ? authoredSlotSprites[index] : null);
+        Sprite picture = authored != null ? authored : (filled ? items[index].icon : null);
 
-        // Show the "Selected" object only for the hovered slot
+        if (!unlocked && lockedIcon != null) picture = lockedIcon;   // optional lock symbol
+
+        img.sprite = picture;
+        if (authored == null)
+            img.preserveAspect = true;   // item icons (e.g. a long flute) aren't stretched
+        // Locked slots keep their picture but are dimmed (emptySlotColor) instead of turning into a square.
+        img.enabled = picture != null || !filled;
+
+        if (unlocked && picture == null)
+            Debug.LogWarning($"[WheelInventory] Slot {index} ('{items[index].name}') has no artwork and no Icon, so it looks blank.");
+
+        Color tint = (index == hovered && unlocked) ? highlightColor : (unlocked ? normalColor : emptySlotColor);
+        img.color = tint;
+        // Extra pictures inside the slot (e.g. the sticks on the drum) follow the same tint.
+        foreach (var extra in img.GetComponentsInChildren<Image>(true))
+            if (extra != img) extra.color = tint;
+
+        // Show the "Selected" object only for the hovered slot.
+        // If the highlight entry is the slot's own picture (or holds it), never switch it off:
+        // that would hide the instrument until it is pointed at. The colour change marks the hover instead.
         if (selectedHighlights != null && index < selectedHighlights.Length && selectedHighlights[index] != null)
-            selectedHighlights[index].SetActive(index == hovered && unlocked);
+        {
+            GameObject hl = selectedHighlights[index];
+            bool holdsPicture = img.transform == hl.transform || img.transform.IsChildOf(hl.transform);
+            if (holdsPicture) { if (!hl.activeSelf) hl.SetActive(true); }
+            else hl.SetActive(index == hovered && unlocked);
+        }
     }
 }

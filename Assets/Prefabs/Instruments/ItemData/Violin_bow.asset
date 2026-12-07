@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Violin_bow
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Violin Bow
-  icon: {fileID: 0}
+  icon: {fileID: 4709914301473658042, guid: 11fdee5a22609f64b83952592d6f2290, type: 3}
   prefab: {fileID: 3841783783414100083, guid: 93918814628c5ad489c794afb77e0ef1, type: 3}
   secondPrefab: {fileID: 100172916251414867, guid: 1bdeb3e7b3ce5ec4faad23537a46a63c, type: 3}

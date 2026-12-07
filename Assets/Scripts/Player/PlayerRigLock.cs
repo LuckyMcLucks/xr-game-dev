@@ -60,6 +60,9 @@ public class PlayerRigLock : MonoBehaviour
             if (b == null) continue;
             string typeName = b.GetType().Name;
 
+            // Jumping is switched off in the rig: don't turn it back on when unlocking.
+            if (typeName.Contains("Jump") && !b.enabled) continue;
+
             if (typeName.Contains("Turn"))
                 turnProviders.Add(b);
             else if (typeName.Contains("MoveProvider") || typeName.Contains("Gravity") ||

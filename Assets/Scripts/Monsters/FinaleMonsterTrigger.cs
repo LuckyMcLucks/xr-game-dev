@@ -68,7 +68,7 @@ public class FinaleMonsterTrigger : MonoBehaviour
         ItemData[] required = requiredItems;
         if (required == null || required.Length == 0)
         {
-            if (inventory == null) inventory = FindFirstObjectByType<WheelInventory>();
+            if (inventory == null) inventory = WheelInventory.Find();
             required = inventory != null ? inventory.items : null;
         }
         if (required == null || required.Length == 0) return false;

@@ -107,6 +107,9 @@ PrefabInstance:
       addedObject: {fileID: 2551254304054703727}
     - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: 80603508e87dfee468b2612df1b134b9, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2551254304054709991}
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: 80603508e87dfee468b2612df1b134b9, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8317991255027686260}
     - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: 80603508e87dfee468b2612df1b134b9, type: 3}
       insertIndex: -1
@@ -141,6 +144,27 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3668181, y: 72.77757, z: 2.6344502}
+  m_Center: {x: -0.18339698, y: 4.13213, z: 4.8179016}
+--- !u!65 &2551254304054709991
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841783783414100083}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -182,7 +206,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -202,7 +226,7 @@ MonoBehaviour:
   m_Colliders: []
   m_InteractionLayers:
     m_Bits: 1
-  m_DistanceCalculationMode: 1
+  m_DistanceCalculationMode: 2
   m_SelectMode: 0
   m_FocusMode: 1
   m_CustomReticle: {fileID: 0}

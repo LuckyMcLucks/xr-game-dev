@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Trumpet
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Trumpet
-  icon: {fileID: 0}
+  icon: {fileID: -3151579517795686184, guid: 2c99beef1ff41dc408311b297e0f0937, type: 3}
   prefab: {fileID: 4864699587447690288, guid: b2c905974791fd040844bec17a4de455, type: 3}
