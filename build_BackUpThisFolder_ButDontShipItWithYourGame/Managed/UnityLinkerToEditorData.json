@@ -7,8 +7,6 @@
           {
             "name": "NavMeshAgent",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -17,7 +15,6 @@
           {
             "name": "NavMeshData",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -26,7 +23,6 @@
           {
             "name": "NavMeshObstacle",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -41,8 +37,6 @@
           {
             "name": "NavMeshSettings",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -60,8 +54,6 @@
           {
             "name": "AnimationClip",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -70,8 +62,6 @@
           {
             "name": "Animator",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -80,8 +70,6 @@
           {
             "name": "AnimatorController",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -96,16 +84,8 @@
           {
             "name": "Avatar",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
-            "dependencyType": 0,
-            "icon": null
-          },
-          {
-            "name": "AvatarMask",
-            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
@@ -164,8 +144,6 @@
           {
             "name": "AudioBehaviour",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -174,8 +152,6 @@
           {
             "name": "AudioClip",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -184,8 +160,6 @@
           {
             "name": "AudioListener",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -200,8 +174,6 @@
           {
             "name": "AudioResource",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -210,8 +182,6 @@
           {
             "name": "AudioSource",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -283,8 +253,6 @@
           {
             "name": "Camera",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -299,7 +267,7 @@
           {
             "name": "ComputeShader",
             "scenes": [
-              "Assets/Scenes/concerthall.unity"
+              "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -307,8 +275,6 @@
           {
             "name": "Cubemap",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -329,8 +295,6 @@
           {
             "name": "EditorExtension",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -345,8 +309,6 @@
           {
             "name": "GameObject",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -379,8 +341,6 @@
           {
             "name": "LevelGameManager",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -389,7 +349,6 @@
           {
             "name": "Light",
             "scenes": [
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -403,9 +362,7 @@
           },
           {
             "name": "LightProbes",
-            "scenes": [
-              "Assets/Scenes/concerthall.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
@@ -418,8 +375,6 @@
           {
             "name": "LightmapSettings",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -428,8 +383,6 @@
           {
             "name": "LineRenderer",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -444,8 +397,6 @@
           {
             "name": "Material",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -454,8 +405,6 @@
           {
             "name": "Mesh",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -464,8 +413,6 @@
           {
             "name": "MeshFilter",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -474,8 +421,6 @@
           {
             "name": "MeshRenderer",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -484,8 +429,6 @@
           {
             "name": "MonoBehaviour",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -500,8 +443,6 @@
           {
             "name": "MonoScript",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -510,8 +451,6 @@
           {
             "name": "NamedObject",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 1,
@@ -550,8 +489,6 @@
           {
             "name": "RectTransform",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -559,17 +496,13 @@
           },
           {
             "name": "ReflectionProbe",
-            "scenes": [
-              "Assets/Scenes/concerthall.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
           {
             "name": "RenderSettings",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -578,7 +511,7 @@
           {
             "name": "RenderTexture",
             "scenes": [
-              "Assets/Scenes/concerthall.unity"
+              "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -604,8 +537,6 @@
           {
             "name": "Shader",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -620,8 +551,6 @@
           {
             "name": "SkinnedMeshRenderer",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -636,8 +565,6 @@
           {
             "name": "SortingGroup",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -646,8 +573,6 @@
           {
             "name": "Sprite",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -995,9 +920,7 @@
         "dependencies": [
           {
             "name": "PlayableDirector",
-            "scenes": [
-              "Assets/Scenes/concerthall.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           }
@@ -1277,8 +1200,6 @@
           {
             "name": "ParticleSystem",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1287,8 +1208,6 @@
           {
             "name": "ParticleSystemRenderer",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1302,8 +1221,6 @@
           {
             "name": "BoxCollider",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1318,8 +1235,6 @@
           {
             "name": "CharacterController",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1352,8 +1267,6 @@
           {
             "name": "MeshCollider",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1368,8 +1281,6 @@
           {
             "name": "Rigidbody",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1377,9 +1288,7 @@
           },
           {
             "name": "SphereCollider",
-            "scenes": [
-              "Assets/Scenes/backrooms.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
@@ -1882,7 +1791,7 @@
           {
             "name": "Font",
             "scenes": [
-              "Assets/Scenes/concerthall.unity"
+              "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1936,8 +1845,6 @@
           {
             "name": "Canvas",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,
@@ -1945,18 +1852,13 @@
           },
           {
             "name": "CanvasGroup",
-            "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity"
-            ],
+            "scenes": [],
             "dependencyType": 0,
             "icon": null
           },
           {
             "name": "CanvasRenderer",
             "scenes": [
-              "Assets/Scenes/backrooms.unity",
-              "Assets/Scenes/concerthall.unity",
               "Assets/Scenes/conductor.unity"
             ],
             "dependencyType": 0,

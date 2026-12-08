@@ -131,6 +131,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  lockedUntilFound: 1
+  lockedIcon: {fileID: 0}
   openAction:
     m_UseReference: 0
     m_Action:
@@ -201,6 +203,7 @@ MonoBehaviour:
   viewDistance: 0.45
   flyDuration: 0.2
   spawnFromWheel: 1
+  debugLogs: 1
   disableWhileOpen: []
 --- !u!1 &3548419585603822746
 GameObject:

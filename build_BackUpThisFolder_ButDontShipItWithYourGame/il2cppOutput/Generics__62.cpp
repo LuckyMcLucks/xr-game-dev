@@ -82,34 +82,34 @@ struct IEnumerable_1_t6D5FFB1B4A97F30426C5D394135AD0D2FAEAE680;
 struct IEnumerator_1_tCA5407762154D1CFE91294533E9EBC07A5D3FF14;
 struct IEnumerator_1_t7B220249430EACFABAC58537E81ADFC64128EE79;
 struct IEnumerator_1_t8CB33065830712577EAFAB72418518818E12D4AC;
-struct IEqualityComparer_1_t341DBC625B94A179D2F2C3E3CF45C76E281F4612;
 struct IEqualityComparer_1_t88286C29EF8964DB1FA6326A0679A19AC8C74709;
 struct IEqualityComparer_1_t78E6E6EF7477D312E3D890FB2C1192147A457247;
 struct IEqualityComparer_1_t3307DD9AF9B2FB6D29369AE34FAC79516C04F489;
 struct IEqualityComparer_1_tA41A7F36C0D544DBAE22FFC35B6A66D8D3A69750;
-struct KeyCollection_tF6D68C9DEFB5EE51E16CCE2C8FA4B432F4629265;
-struct KeyCollection_t82697B1463DFD372C74FFA03E2950DD78FC752F3;
-struct KeyCollection_tAE1CD1CE327D07F072532A89E6854F2C33EB014A;
+struct IEqualityComparer_1_t0C79004BFE79D9DBCE6C2250109D31D468A9A68E;
 struct KeyCollection_tAB38A5310FBCFE6DDE13145E5A542A13CC81B3E6;
 struct KeyCollection_tA49151ACC77EB186669066474B65649FBD6EB33F;
 struct KeyCollection_t7BBE3A7A7073F3B945E4668AA9CC5D6D01083F81;
 struct KeyCollection_t85C58EFB5677C71C5610A8E0484DC9FA579C0B3B;
+struct KeyCollection_tCC7ABDD3A5B8B9C7BF9B8EBF9D3A577CC32E019E;
+struct KeyCollection_t6F26ED6346669F68AE93562E96A3336D3DBFEE24;
+struct KeyCollection_t2E7688B5894BD7074B6FF774BC6CFB9898B4F3D0;
 struct KeyCollection_tB792ACBAE0B99278B0B7B0F7440B4788E98F0D55;
-struct ValueCollection_tBFB44848CD0102BAD045541C44604965E5A35EA2;
-struct ValueCollection_t76A203F8A3D82C2EA8C5E18FD18600EF66EE0823;
-struct ValueCollection_t04D5F77EBC72D81BB7FE7199D6C9DC65DEB60064;
 struct ValueCollection_t86B08868127A6339BFBD9A6043FDE64FC41FD19C;
 struct ValueCollection_t774365226FA455AB7F953AB5B8035D6BFF5737E7;
 struct ValueCollection_t930DD9392082ADC1266175C2CE73C96D984AEE27;
 struct ValueCollection_t9E92945F925C6122967F371CC3B18BD4F06F35E0;
+struct ValueCollection_t433601B0FA5278557ABA8EE95FF4A52C9DE29CD4;
+struct ValueCollection_tED97AE932B9A7AA80F31659D61C1AE4662D7710C;
+struct ValueCollection_t22BFC8231813AA2AD1934F70F43BE43A6DBDC3BC;
 struct ValueCollection_tC492596681BD51AB34FC76FA76C15C9B3FFB7B40;
-struct EntryU5BU5D_t7F98B69A7E03C7962E8464AC964AF60FAD664681;
-struct EntryU5BU5D_t6BA62A1F51D8FC499DDC3D79A9AAF33B793B6538;
-struct EntryU5BU5D_t524C33EA8D08013B8734724ABCA925485CF3B799;
 struct EntryU5BU5D_tF9E8241C036EAC63A94FA2C82334AA0848FBE9F7;
 struct EntryU5BU5D_tD53AC8AA4BDF3E44934C3DAD1A15C1A8C47E1124;
 struct EntryU5BU5D_tF2ADEC65FA0910A70296EE7974B748F313648DA3;
 struct EntryU5BU5D_t3E13D3D53CCE78851B3B953AB7F1B6733BB3D7F6;
+struct EntryU5BU5D_tF35440895432F628E8F4E201FB4A3DD88FBE933C;
+struct EntryU5BU5D_t80F4020A9A66808CAA36B87D1AF9AFEEBCFA71AB;
+struct EntryU5BU5D_tB312055E3B890899B71D712557A7415C80CC5C7D;
 struct KeyValuePair_2U5BU5D_t91216BA75E38A57E841A50010209C6F4A864A0C1;
 struct KeyValuePair_2U5BU5D_tE0886D3CB3689860580191E1DB4CB5039AD910B6;
 struct KeyValuePair_2U5BU5D_t0661BCE2F9AC2BF1C4889A02085ED513CA901A9E;
@@ -180,45 +180,6 @@ struct ConditionalWeakTable_2_t381B9D0186C0FCC3F83C0696C28C5001468A7858  : publi
 	RuntimeObject* ____lock;
 	int32_t ___size;
 };
-struct Dictionary_2_t9BEC34FFAABF80FD27E35B9955364F9D176F44EA  : public RuntimeObject
-{
-	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
-	EntryU5BU5D_t7F98B69A7E03C7962E8464AC964AF60FAD664681* ____entries;
-	int32_t ____count;
-	int32_t ____freeList;
-	int32_t ____freeCount;
-	int32_t ____version;
-	RuntimeObject* ____comparer;
-	KeyCollection_tF6D68C9DEFB5EE51E16CCE2C8FA4B432F4629265* ____keys;
-	ValueCollection_tBFB44848CD0102BAD045541C44604965E5A35EA2* ____values;
-	RuntimeObject* ____syncRoot;
-};
-struct Dictionary_2_t601B772D53060CE4E27F619BDF1F0D0A05D31938  : public RuntimeObject
-{
-	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
-	EntryU5BU5D_t6BA62A1F51D8FC499DDC3D79A9AAF33B793B6538* ____entries;
-	int32_t ____count;
-	int32_t ____freeList;
-	int32_t ____freeCount;
-	int32_t ____version;
-	RuntimeObject* ____comparer;
-	KeyCollection_t82697B1463DFD372C74FFA03E2950DD78FC752F3* ____keys;
-	ValueCollection_t76A203F8A3D82C2EA8C5E18FD18600EF66EE0823* ____values;
-	RuntimeObject* ____syncRoot;
-};
-struct Dictionary_2_t8B8AC3704119A64857E8D359CB4782C5ECEA90E7  : public RuntimeObject
-{
-	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
-	EntryU5BU5D_t524C33EA8D08013B8734724ABCA925485CF3B799* ____entries;
-	int32_t ____count;
-	int32_t ____freeList;
-	int32_t ____freeCount;
-	int32_t ____version;
-	RuntimeObject* ____comparer;
-	KeyCollection_tAE1CD1CE327D07F072532A89E6854F2C33EB014A* ____keys;
-	ValueCollection_t04D5F77EBC72D81BB7FE7199D6C9DC65DEB60064* ____values;
-	RuntimeObject* ____syncRoot;
-};
 struct Dictionary_2_tAF7DE67DAD3F687B6F1B50E2540835E63CF6C642  : public RuntimeObject
 {
 	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
@@ -269,6 +230,45 @@ struct Dictionary_2_t3289E5A6886B2D0C8BB67232FC6DB38E2E264DEB  : public RuntimeO
 	RuntimeObject* ____comparer;
 	KeyCollection_t85C58EFB5677C71C5610A8E0484DC9FA579C0B3B* ____keys;
 	ValueCollection_t9E92945F925C6122967F371CC3B18BD4F06F35E0* ____values;
+	RuntimeObject* ____syncRoot;
+};
+struct Dictionary_2_t67849D20452D9B98DB17853BADB3A6477B290ABB  : public RuntimeObject
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
+	EntryU5BU5D_tF35440895432F628E8F4E201FB4A3DD88FBE933C* ____entries;
+	int32_t ____count;
+	int32_t ____freeList;
+	int32_t ____freeCount;
+	int32_t ____version;
+	RuntimeObject* ____comparer;
+	KeyCollection_tCC7ABDD3A5B8B9C7BF9B8EBF9D3A577CC32E019E* ____keys;
+	ValueCollection_t433601B0FA5278557ABA8EE95FF4A52C9DE29CD4* ____values;
+	RuntimeObject* ____syncRoot;
+};
+struct Dictionary_2_t114D76DB56290E104A6EDBA61C7B0D225CCCCB79  : public RuntimeObject
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
+	EntryU5BU5D_t80F4020A9A66808CAA36B87D1AF9AFEEBCFA71AB* ____entries;
+	int32_t ____count;
+	int32_t ____freeList;
+	int32_t ____freeCount;
+	int32_t ____version;
+	RuntimeObject* ____comparer;
+	KeyCollection_t6F26ED6346669F68AE93562E96A3336D3DBFEE24* ____keys;
+	ValueCollection_tED97AE932B9A7AA80F31659D61C1AE4662D7710C* ____values;
+	RuntimeObject* ____syncRoot;
+};
+struct Dictionary_2_t29F21243F1646FCAD86C6C5C2DB161713F7C3E53  : public RuntimeObject
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
+	EntryU5BU5D_tB312055E3B890899B71D712557A7415C80CC5C7D* ____entries;
+	int32_t ____count;
+	int32_t ____freeList;
+	int32_t ____freeCount;
+	int32_t ____version;
+	RuntimeObject* ____comparer;
+	KeyCollection_t2E7688B5894BD7074B6FF774BC6CFB9898B4F3D0* ____keys;
+	ValueCollection_t22BFC8231813AA2AD1934F70F43BE43A6DBDC3BC* ____values;
 	RuntimeObject* ____syncRoot;
 };
 struct EqualityComparer_1_t21DB687756FF8E0953A724601D0186F3B38A6C4D  : public RuntimeObject
@@ -1290,189 +1290,6 @@ inline EqualityComparer_1_t483FA2A5A974208961219D26E3DCCEBF150EF081* EqualityCom
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_t5BDE7311F28C2B264542E0DC11F7D3E71A1883FA* EqualityComparer_1_CreateComparer_mCC8DC6BB2A80B3C4F5BCA4D730B5E0D1016241C5 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_t21DB687756FF8E0953A724601D0186F3B38A6C4D* EqualityComparer_1_CreateComparer_m9B13D7E7D69E0E758985494D1C927332B2400041 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_tB97FD9FC9CBEF95877C852EE728152742899F79C* EqualityComparer_1_CreateComparer_m4D39AA6B28EFEACD37099068D90A8C12697014F7 (const RuntimeMethod* method) ;
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-// Method Definition Index: 10972
-// Method Definition Index: 10973
-// Method Definition Index: 10974
-// Method Definition Index: 10975
-// Method Definition Index: 10976
-// Method Definition Index: 10977
-// Method Definition Index: 10978
-// Method Definition Index: 10979
-// Method Definition Index: 10980
-// Method Definition Index: 10981
-// Method Definition Index: 10982
-// Method Definition Index: 10983
-// Method Definition Index: 10984
-// Method Definition Index: 10985
-// Method Definition Index: 10986
-// Method Definition Index: 10987
-// Method Definition Index: 10988
-// Method Definition Index: 10989
-// Method Definition Index: 10990
-// Method Definition Index: 10991
-// Method Definition Index: 10992
-// Method Definition Index: 10993
-// Method Definition Index: 10994
-// Method Definition Index: 10995
-// Method Definition Index: 10996
-// Method Definition Index: 10997
-// Method Definition Index: 10998
-// Method Definition Index: 10999
-// Method Definition Index: 11000
-// Method Definition Index: 11001
-// Method Definition Index: 11002
-// Method Definition Index: 11003
-// Method Definition Index: 11004
-// Method Definition Index: 11005
-// Method Definition Index: 11006
-// Method Definition Index: 11007
-// Method Definition Index: 11008
-// Method Definition Index: 11009
-// Method Definition Index: 11010
-// Method Definition Index: 11011
-// Method Definition Index: 11012
-// Method Definition Index: 11013
-// Method Definition Index: 11014
-// Method Definition Index: 11015
-// Method Definition Index: 11016
-// Method Definition Index: 11017
-// Method Definition Index: 11018
-// Method Definition Index: 11019
-// Method Definition Index: 11020
-// Method Definition Index: 11021
-// Method Definition Index: 11022
-// Method Definition Index: 11023
-// Method Definition Index: 11024
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-// Method Definition Index: 10972
-// Method Definition Index: 10973
-// Method Definition Index: 10974
-// Method Definition Index: 10975
-// Method Definition Index: 10976
-// Method Definition Index: 10977
-// Method Definition Index: 10978
-// Method Definition Index: 10979
-// Method Definition Index: 10980
-// Method Definition Index: 10981
-// Method Definition Index: 10982
-// Method Definition Index: 10983
-// Method Definition Index: 10984
-// Method Definition Index: 10985
-// Method Definition Index: 10986
-// Method Definition Index: 10987
-// Method Definition Index: 10988
-// Method Definition Index: 10989
-// Method Definition Index: 10990
-// Method Definition Index: 10991
-// Method Definition Index: 10992
-// Method Definition Index: 10993
-// Method Definition Index: 10994
-// Method Definition Index: 10995
-// Method Definition Index: 10996
-// Method Definition Index: 10997
-// Method Definition Index: 10998
-// Method Definition Index: 10999
-// Method Definition Index: 11000
-// Method Definition Index: 11001
-// Method Definition Index: 11002
-// Method Definition Index: 11003
-// Method Definition Index: 11004
-// Method Definition Index: 11005
-// Method Definition Index: 11006
-// Method Definition Index: 11007
-// Method Definition Index: 11008
-// Method Definition Index: 11009
-// Method Definition Index: 11010
-// Method Definition Index: 11011
-// Method Definition Index: 11012
-// Method Definition Index: 11013
-// Method Definition Index: 11014
-// Method Definition Index: 11015
-// Method Definition Index: 11016
-// Method Definition Index: 11017
-// Method Definition Index: 11018
-// Method Definition Index: 11019
-// Method Definition Index: 11020
-// Method Definition Index: 11021
-// Method Definition Index: 11022
-// Method Definition Index: 11023
-// Method Definition Index: 11024
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
-// Method Definition Index: 10972
-// Method Definition Index: 10973
-// Method Definition Index: 10974
-// Method Definition Index: 10975
-// Method Definition Index: 10976
-// Method Definition Index: 10977
-// Method Definition Index: 10978
-// Method Definition Index: 10979
-// Method Definition Index: 10980
-// Method Definition Index: 10981
-// Method Definition Index: 10982
-// Method Definition Index: 10983
-// Method Definition Index: 10984
-// Method Definition Index: 10985
-// Method Definition Index: 10986
-// Method Definition Index: 10987
-// Method Definition Index: 10988
-// Method Definition Index: 10989
-// Method Definition Index: 10990
-// Method Definition Index: 10991
-// Method Definition Index: 10992
-// Method Definition Index: 10993
-// Method Definition Index: 10994
-// Method Definition Index: 10995
-// Method Definition Index: 10996
-// Method Definition Index: 10997
-// Method Definition Index: 10998
-// Method Definition Index: 10999
-// Method Definition Index: 11000
-// Method Definition Index: 11001
-// Method Definition Index: 11002
-// Method Definition Index: 11003
-// Method Definition Index: 11004
-// Method Definition Index: 11005
-// Method Definition Index: 11006
-// Method Definition Index: 11007
-// Method Definition Index: 11008
-// Method Definition Index: 11009
-// Method Definition Index: 11010
-// Method Definition Index: 11011
-// Method Definition Index: 11012
-// Method Definition Index: 11013
-// Method Definition Index: 11014
-// Method Definition Index: 11015
-// Method Definition Index: 11016
-// Method Definition Index: 11017
-// Method Definition Index: 11018
-// Method Definition Index: 11019
-// Method Definition Index: 11020
-// Method Definition Index: 11021
-// Method Definition Index: 11022
-// Method Definition Index: 11023
-// Method Definition Index: 11024
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
@@ -11042,6 +10859,189 @@ IL_0015:
 		return;
 	}
 }
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 10972
+// Method Definition Index: 10973
+// Method Definition Index: 10974
+// Method Definition Index: 10975
+// Method Definition Index: 10976
+// Method Definition Index: 10977
+// Method Definition Index: 10978
+// Method Definition Index: 10979
+// Method Definition Index: 10980
+// Method Definition Index: 10981
+// Method Definition Index: 10982
+// Method Definition Index: 10983
+// Method Definition Index: 10984
+// Method Definition Index: 10985
+// Method Definition Index: 10986
+// Method Definition Index: 10987
+// Method Definition Index: 10988
+// Method Definition Index: 10989
+// Method Definition Index: 10990
+// Method Definition Index: 10991
+// Method Definition Index: 10992
+// Method Definition Index: 10993
+// Method Definition Index: 10994
+// Method Definition Index: 10995
+// Method Definition Index: 10996
+// Method Definition Index: 10997
+// Method Definition Index: 10998
+// Method Definition Index: 10999
+// Method Definition Index: 11000
+// Method Definition Index: 11001
+// Method Definition Index: 11002
+// Method Definition Index: 11003
+// Method Definition Index: 11004
+// Method Definition Index: 11005
+// Method Definition Index: 11006
+// Method Definition Index: 11007
+// Method Definition Index: 11008
+// Method Definition Index: 11009
+// Method Definition Index: 11010
+// Method Definition Index: 11011
+// Method Definition Index: 11012
+// Method Definition Index: 11013
+// Method Definition Index: 11014
+// Method Definition Index: 11015
+// Method Definition Index: 11016
+// Method Definition Index: 11017
+// Method Definition Index: 11018
+// Method Definition Index: 11019
+// Method Definition Index: 11020
+// Method Definition Index: 11021
+// Method Definition Index: 11022
+// Method Definition Index: 11023
+// Method Definition Index: 11024
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 10972
+// Method Definition Index: 10973
+// Method Definition Index: 10974
+// Method Definition Index: 10975
+// Method Definition Index: 10976
+// Method Definition Index: 10977
+// Method Definition Index: 10978
+// Method Definition Index: 10979
+// Method Definition Index: 10980
+// Method Definition Index: 10981
+// Method Definition Index: 10982
+// Method Definition Index: 10983
+// Method Definition Index: 10984
+// Method Definition Index: 10985
+// Method Definition Index: 10986
+// Method Definition Index: 10987
+// Method Definition Index: 10988
+// Method Definition Index: 10989
+// Method Definition Index: 10990
+// Method Definition Index: 10991
+// Method Definition Index: 10992
+// Method Definition Index: 10993
+// Method Definition Index: 10994
+// Method Definition Index: 10995
+// Method Definition Index: 10996
+// Method Definition Index: 10997
+// Method Definition Index: 10998
+// Method Definition Index: 10999
+// Method Definition Index: 11000
+// Method Definition Index: 11001
+// Method Definition Index: 11002
+// Method Definition Index: 11003
+// Method Definition Index: 11004
+// Method Definition Index: 11005
+// Method Definition Index: 11006
+// Method Definition Index: 11007
+// Method Definition Index: 11008
+// Method Definition Index: 11009
+// Method Definition Index: 11010
+// Method Definition Index: 11011
+// Method Definition Index: 11012
+// Method Definition Index: 11013
+// Method Definition Index: 11014
+// Method Definition Index: 11015
+// Method Definition Index: 11016
+// Method Definition Index: 11017
+// Method Definition Index: 11018
+// Method Definition Index: 11019
+// Method Definition Index: 11020
+// Method Definition Index: 11021
+// Method Definition Index: 11022
+// Method Definition Index: 11023
+// Method Definition Index: 11024
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 10972
+// Method Definition Index: 10973
+// Method Definition Index: 10974
+// Method Definition Index: 10975
+// Method Definition Index: 10976
+// Method Definition Index: 10977
+// Method Definition Index: 10978
+// Method Definition Index: 10979
+// Method Definition Index: 10980
+// Method Definition Index: 10981
+// Method Definition Index: 10982
+// Method Definition Index: 10983
+// Method Definition Index: 10984
+// Method Definition Index: 10985
+// Method Definition Index: 10986
+// Method Definition Index: 10987
+// Method Definition Index: 10988
+// Method Definition Index: 10989
+// Method Definition Index: 10990
+// Method Definition Index: 10991
+// Method Definition Index: 10992
+// Method Definition Index: 10993
+// Method Definition Index: 10994
+// Method Definition Index: 10995
+// Method Definition Index: 10996
+// Method Definition Index: 10997
+// Method Definition Index: 10998
+// Method Definition Index: 10999
+// Method Definition Index: 11000
+// Method Definition Index: 11001
+// Method Definition Index: 11002
+// Method Definition Index: 11003
+// Method Definition Index: 11004
+// Method Definition Index: 11005
+// Method Definition Index: 11006
+// Method Definition Index: 11007
+// Method Definition Index: 11008
+// Method Definition Index: 11009
+// Method Definition Index: 11010
+// Method Definition Index: 11011
+// Method Definition Index: 11012
+// Method Definition Index: 11013
+// Method Definition Index: 11014
+// Method Definition Index: 11015
+// Method Definition Index: 11016
+// Method Definition Index: 11017
+// Method Definition Index: 11018
+// Method Definition Index: 11019
+// Method Definition Index: 11020
+// Method Definition Index: 11021
+// Method Definition Index: 11022
+// Method Definition Index: 11023
+// Method Definition Index: 11024
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
