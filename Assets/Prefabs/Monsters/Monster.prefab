@@ -93,7 +93,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 3
-  m_Speed: 0.7
+  m_Speed: 0.3
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -125,13 +125,14 @@ MonoBehaviour:
   fleeStep: 6
   playerTransform: {fileID: 0}
   backroomsCenterPoint: {fileID: 0}
-  stalkSpeed: 0.7
-  sprintSpeed: 3
+  stalkSpeed: 0.3
+  sprintSpeed: 1.5
   sprintTriggerDistance: 10
   jumpscareDistance: 1.6
   faceSnapDistance: 2
   faceHeightOffset: -2.7
   jumpscareDuration: 2.2
+  modelForwardYawOffset: 0
   jumpscareScreamClip: {fileID: 8300000, guid: dfa2e9269b661984aac85a81c72e2cc4, type: 3}
   aggroScreechClip: {fileID: 8300000, guid: b9629935ce7d2e2449865cf0a3332539, type: 3}
   banishSfxClip: {fileID: 0}
@@ -139,6 +140,7 @@ MonoBehaviour:
   particleSpawnHeight: 1.2
   banishDuration: 1.2
   banishAnimTrigger: Scream
+  isBossArenaMinion: 0
 --- !u!95 &1155707891959897422
 Animator:
   serializedVersion: 7
